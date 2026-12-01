@@ -44,8 +44,12 @@ let 指定カードセル;
 let 指定カード行;
 let 削除予定カード= new Set();
 function construct_table_head(){
-    card_table_head.innerHTML="";
+    head_row.innerHTML="";
 
+    const headcell_ID= document.createElement("th");
+    headcell_ID.textContent= "ID";
+    head_row.appendChild(headcell_ID);
+    
     for(const フィールド of 仮カードセット.fields){
         const 元フィールド= カードセット.fields.find((ふ) => ふ.id== フィールド.id);
         const 見出し= document.createElement("th");
