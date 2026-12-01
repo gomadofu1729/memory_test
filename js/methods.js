@@ -53,12 +53,15 @@ function construct_table(){
     for(const 方式 of 仮カードセット.methods){
         const 行= document.createElement("tr");
         行.dataset.methodId= 方式.id;
-
+        const 元方式=カードセット.methods.find((ほ) => ほ.id==方式.id);
+        
         const IDセル= document.createElement("td");
         IDセル.textContent= 方式.id;
         行.appendChild(IDセル);
         if(削除予定方式.has(方式.id)){
             行.classList.add("for-delete");
+        }else if(!元方式){
+            行.classList.add("added");
         }
 
         const 出題フィールドセル= document.createElement("td");
@@ -75,10 +78,7 @@ function construct_table(){
         問題文セル.textContent= 方式.Qtext;
         行.appendChild(問題文セル);
 
-        const 元方式=カードセット.methods.find((ほ) => ほ.id==方式.id);
-        if(
-            !元方式 || 方式.Qtext!== 元方式.Qtext
-        ){
+        if(元方式 && 方式.Qtext!== 元方式.Qtext){
             問題文セル.classList.add("changed");
         }
 

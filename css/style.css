@@ -38,7 +38,7 @@ h2, h3{
     background-color: white;
     border: 2px solid black;
 }
-:not(.for-delete) >.original:not(.for-delete){
+:not(.for-delete) >.original:not(.for-delete):not(.added){
     color: black;
 }
 :not(.for-delete) >.changed:not(.for-delete){
@@ -47,6 +47,9 @@ h2, h3{
 .for-delete{
     color: gray;
     text-decoration: line-through;
+}
+.added{
+    color: green;
 }
 
 .menu-free .when-editing, .menu-free .when-deleted,
