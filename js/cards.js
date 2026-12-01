@@ -43,6 +43,49 @@ let 指定カードID;
 let 指定カードセル;
 let 指定カード行;
 let 削除予定カード= new Set();
+function construct_table_head(){
+    card_table_head.innerHTML="";
+
+    for(const フィールド of 仮カードセット.fields){
+        const 元フィールド= カードセット.fields.find((ふ) => ふ.id== フィールド.id);
+        const 見出し= document.createElement("th");
+        見出し.textContent= フィールド.name;
+        見出し.dataset.fieldId= フィールド.id;
+        if(削除予定フィールド.has(フィールド.id)){
+            見出し.classList.add("for-delete");
+        }else if(フィールド.name!== 元フィールド.name){
+            見出し.classList.add("changed");
+        }
+
+        head_row.appendChild(見出し);
+    }
+}
+function construct_table_body(){
+    card_table_body.innerHTML="";
+
+    for(const カード of 仮カードセット.cards){
+        const 行= document.createElement("tr");
+        行.dataset.cardId= カード.id
+        if(削除予定カード.has(カード.id)){
+            行.classList.add("for-delete");
+        }
+        const 元カード= カードセット.cards.find((か) => か.id== カード.id);
+        
+        const IDセル= document.createElement("td");
+        IDセル.textContent= カード.id
+        行.appendChild(IDセル);
+        for(const フィールド of 仮カードセット.fields){
+            const セル=document.createElement("td");
+            セル.textContent= カード.data[フィールド.id]
+            セル.dataset.fieldId= フィールド.id;
+            if(カード.data[フィールド.id]!== 元カード.data[フィールド.id]){
+                セル.classList.add("changed");
+            }
+            行.appendChild(セル);
+        }
+        card_table_body.appendChild(行);
+    }
+}
 async function OP(){
     const 初期化待ち達= document.querySelectorAll(".wait");
     for (const よ of 初期化待ち達) {
@@ -53,27 +96,10 @@ async function OP(){
     await 倉庫番.ready();
     カードセット= await 倉庫番.get(セットID);
     set_name.textContent= カードセット.name;
-    for(const フィールド of カードセット.fields){
-        const 見出し= document.createElement("th");
-        見出し.textContent= フィールド.name;
-        見出し.dataset.fieldId= フィールド.id;
-        head_row.appendChild(見出し);
-    }
-    for(const カード of カードセット.cards){
-        const 行= document.createElement("tr");
-        行.dataset.cardId= カード.id
-        const IDセル= document.createElement("td");
-        IDセル.textContent= カード.id
-        行.appendChild(IDセル);
-        for(const フィールド of カードセット.fields){
-            const セル=document.createElement("td");
-            セル.textContent= カード.data[フィールド.id]
-            セル.dataset.fieldId= フィールド.id;
-            行.appendChild(セル);
-        }
-        card_table_body.appendChild(行);
-    }
+    
     仮カードセット= structuredClone(カードセット);
+    construct_table_head();
+    construct_table_body();
     for (const よ of 初期化待ち達) {
         よ.disabled = false;
     }
@@ -170,10 +196,8 @@ field_reset.addEventListener("click", ()=>{
     const フィールド= カードセット.fields.find((ふ) => ふ.id === 指定フィールドID);
     const 仮フィールド= 仮カードセット.fields.find((ふ) => ふ.id === 指定フィールドID);
     仮フィールド.name= フィールド.name;
-    指定フィールドセル.textContent= フィールド.name;
-    指定フィールドセル.classList.remove("changed");
-    指定フィールドセル.classList.add("original");
     field_name.textContent= `表示名: ${フィールド.name}`;
+    construct_table_head();
 });
 field_restore.addEventListener("click", ()=>{
     head_menu.classList.remove("menu-editing");
@@ -186,23 +210,22 @@ field_confirm.addEventListener("click", ()=>{
     head_menu.classList.add("menu-free");
     const 仮フィールド= 仮カードセット.fields.find((ふ) => ふ.id === 指定フィールドID);
     仮フィールド.name= field_input.value;
-    指定フィールドセル.textContent= field_input.value;
-    指定フィールドセル.classList.remove("original");
-    指定フィールドセル.classList.add("changed");
     field_name.textContent= `表示名: ${field_input.value}`;
+    construct_table_head();
 });
 field_delete.addEventListener("click", ()=>{
     head_menu.classList.remove("menu-free");
     head_menu.classList.add("menu-deleted");
     削除予定フィールド.add(指定フィールドID);
-    指定フィールドセル.classList.add("for-delete");
+    construct_table_head();
 });
 field_undelete.addEventListener("click", ()=>{
     head_menu.classList.remove("menu-deleted");
     head_menu.classList.add("menu-free");
     削除予定フィールド.delete(指定フィールドID);
-    指定フィールドセル.classList.remove("for-delete");
+    construct_table_head();
 });
+
 content_edit.addEventListener("click", ()=>{
     body_menu.classList.remove("menu-free");
     body_menu.classList.add("menu-editing");
@@ -212,11 +235,9 @@ content_reset.addEventListener("click", ()=>{
     const カード= カードセット.cards.find((か) => か.id === 指定カードID);
     const 仮カード= 仮カードセット.cards.find((か) => か.id === 指定カードID);
     仮カード.data[指定カードセル.dataset.fieldId]= カード.data[指定カードセル.dataset.fieldId];
-    指定カードセル.textContent= カード.data[指定カードセル.dataset.fieldId];
-    指定カードセル.classList.remove("changed");
-    指定カードセル.classList.add("original");
     const 仮フィールド= 仮カードセット.fields.find((ふ) => ふ.id === 指定カードセル.dataset.fieldId);
     content_name.textContent= `${仮フィールド.name}: ${カード.data[指定カードセル.dataset.fieldId]}`;
+    construct_table_body();
 });
 content_restore.addEventListener("click", ()=>{
     body_menu.classList.remove("menu-editing");
@@ -229,23 +250,21 @@ content_confirm.addEventListener("click", ()=>{
     body_menu.classList.add("menu-free");
     const 仮カード= 仮カードセット.cards.find((か) => か.id === 指定カードID);
     仮カード.data[指定カードセル.dataset.fieldId]= content_input.value;
-    指定カードセル.textContent= content_input.value;
-    指定カードセル.classList.remove("original");
-    指定カードセル.classList.add("changed");
     const 仮フィールド= 仮カードセット.fields.find((ふ) => ふ.id === 指定カードセル.dataset.fieldId);
     content_name.textContent= `${仮フィールド.name}: ${content_input.value}`;
+    construct_table_body();
 });
 card_delete.addEventListener("click", ()=>{
     body_menu.classList.remove("menu-free");
     body_menu.classList.add("menu-deleted");
     削除予定カード.add(指定カードID);
-    指定カード行.classList.add("for-delete");
+    construct_table_body();
 });
 card_undelete.addEventListener("click", ()=>{
     body_menu.classList.remove("menu-deleted");
     body_menu.classList.add("menu-free");
     削除予定カード.delete(指定カードID);
-    指定カード行.classList.remove("for-delete");
+    construct_table_body();
 });
 
 confirm.addEventListener("click", async ()=>{
