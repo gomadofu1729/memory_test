@@ -152,10 +152,8 @@ Qtext_reset.addEventListener("click", ()=>{
     const 方式= カードセット.methods.find((ほ) => ほ.id === 指定方式ID);
     const 仮方式= 仮カードセット.methods.find((ほ) => ほ.id === 指定方式ID);
     仮方式.Qtext= 方式.Qtext;
-    指定方式行.children[3].textContent= 方式.Qtext;
-    指定方式行.children[3].classList.remove("changed");
-    指定方式行.children[3].classList.add("original");
     Qtext.textContent= 方式.Qtext;
+    construct_table();
 });
 Qtext_restore.addEventListener("click", ()=>{
     body_menu.classList.remove("menu-editing");
@@ -168,22 +166,20 @@ Qtext_confirm.addEventListener("click", ()=>{
     body_menu.classList.add("menu-free");
     const 仮方式= 仮カードセット.methods.find((ほ) => ほ.id === 指定方式ID);
     仮方式.Qtext= Qtext_input.value;
-    指定方式行.children[3].textContent= Qtext_input.value;
-    指定方式行.children[3].classList.remove("original");
-    指定方式行.children[3].classList.add("changed");
     Qtext.textContent= Qtext_input.value;
+    construct_table();
 });
 method_delete.addEventListener("click", ()=>{
     body_menu.classList.remove("menu-free");
     body_menu.classList.add("menu-deleted");
     削除予定方式.add(指定方式ID);
-    指定方式行.classList.add("for-delete");
+    construct_table();
 });
 method_undelete.addEventListener("click", ()=>{
     body_menu.classList.remove("menu-deleted");
     body_menu.classList.add("menu-free");
     削除予定方式.delete(指定方式ID);
-    指定方式行.classList.remove("for-delete");
+    construct_table();
 });
 
 confirm.addEventListener("click", async ()=>{
