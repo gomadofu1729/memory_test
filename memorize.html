@@ -12,12 +12,17 @@
 <body>
 <header><h1>暗記</h1></header>
 <button id="M_setting">設定</button>
-<div id="Question">***</div>
+<div id="Question">
+    <p id="Qtext"></p>
+    <p id="Qmain"></p>
+</div>
 <button id="answer-button">解答を表示</button>
-<div id="Answer">+++</div>
-<div id="result-buttons">
-    <button id="Correct">正解</button>
-    <button id="Incorrect">不正解</button><br>
-    <button id="invalid">除外する</button>
+<div id="Answer" class="hide">
+    <p id="Amain"></p>
+    <div id="result-buttons">
+        <button id="Correct">正解</button>
+        <button id="Incorrect">不正解</button><br>
+        <button id="exclude">除外する</button>
+    </div>
 </div>
 </body>
