@@ -1,0 +1,10 @@
+const setting= document.getElementById("index");
+const game_setting= document.getElementById("game-setting");
+const Qtext= document.getElementById("Qtext");
+const Qmain= document.getElementById("Qmain");
+const Amain= document.getElementById("Amain");
+const answer_button= document.getElementById("answer-button");
+const Answer= document.getElementById("Answer");
+const Correct= document.getElementById("Correct");
+const Incorrect= document.getElementById("Incorrect");
+const exclude= document.getElementById("exclude");
