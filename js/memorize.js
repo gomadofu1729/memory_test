@@ -28,3 +28,4 @@ async function OP(){
         よ.disabled = false;
     }
 }
+OP();
