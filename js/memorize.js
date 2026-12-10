@@ -12,6 +12,7 @@ const exclude= document.getElementById("exclude");
 let セットID;
 let カードセット;
 let 重み総和;
+function
 async function OP(){
     const 初期化待ち達= document.querySelectorAll(".wait");
     for (const よ of 初期化待ち達) {
@@ -23,18 +24,24 @@ async function OP(){
     カードセット= await 倉庫番.get(セットID);
     
     for(const カード of カードセット.cards){
-        if(! カードセット.histories[cid]){
-            カードセット.histories[cid]={}
+        if(! カードセット.histories[カード.id]){
+            カードセット.histories[カード.id]={}
         }
         for(const 方式 of カードセット.fields){
-            if(! カードセット.histories[cid][mid]){
-                カードセット.histories[cid][mid]={
+            if(! カードセット.histories[カード.id][方式.id]){
+                カードセット.histories[カード.id][方式.id]={
                     "time":0,
                     "history":0,
-                    "weight":1
+                    "weight":1,
+                    "elim": (
+                        カードセット.exclusion.has(カード.id)
+                        && カードセット.exclusion[カード.id].has(方式.id)
+                    )
                 }
             }
-            重み総和+= カードセット.histories[cid][mid].weight
+            if(カードセット.histories[カード.id][方式.id].elim){
+                重み総和+= カードセット.histories[カード.id][方式.id].weight
+            }
         }
     }
 
