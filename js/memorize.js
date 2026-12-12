@@ -12,7 +12,17 @@ const exclude= document.getElementById("exclude");
 let セットID;
 let カードセット;
 let 重み総和;
-function
+function push(history, result){
+    if result==-1{
+        history.elim= true;
+        return;
+    }
+    history.time+= (history.time < 10);
+    history.weight-= (history.history>= 0x200);
+    history.weight+= result;
+    history.history= (history.history<<1 + result)% (0x400);
+    return;
+}
 async function OP(){
     const 初期化待ち達= document.querySelectorAll(".wait");
     for (const よ of 初期化待ち達) {
@@ -33,13 +43,10 @@ async function OP(){
                     "time":0,
                     "history":0,
                     "weight":1,
-                    "elim": (
-                        カードセット.exclusion.has(カード.id)
-                        && カードセット.exclusion[カード.id].has(方式.id)
-                    )
+                    "elim": false
                 }
             }
-            if(カードセット.histories[カード.id][方式.id].elim){
+            if(! カードセット.histories[カード.id][方式.id].elim){
                 重み総和+= カードセット.histories[カード.id][方式.id].weight
             }
         }
@@ -53,3 +60,4 @@ async function OP(){
     }
 }
 OP();
+
