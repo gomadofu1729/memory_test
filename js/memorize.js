@@ -12,15 +12,15 @@ const exclude= document.getElementById("exclude");
 let セットID;
 let カードセット;
 let 重み総和;
-function push(history, result){
-    if result==-1{
-        history.elim= true;
+function push(履歴, 結果){
+    if 結果==-1{
+        履歴.elim= true;
         return;
     }
-    history.time+= (history.time < 10);
-    history.weight-= (history.history>= 0x200);
-    history.weight+= result;
-    history.history= (history.history<<1 + result)% (0x400);
+    履歴.time+= (履歴.time < 10);
+    履歴.weight-= (履歴.history>= 0x200);
+    履歴.weight+= 結果;
+    履歴.history= (履歴.history<<1 + 結果)% (0x400);
     return;
 }
 function recal(){
