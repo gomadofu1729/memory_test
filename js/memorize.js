@@ -23,6 +23,15 @@ function push(history, result){
     history.history= (history.history<<1 + result)% (0x400);
     return;
 }
+function recal(){
+    for(const カード of カードセット.cards){
+        for(const 方式 of カードセット.fields){
+            if(! カードセット.histories[カード.id][方式.id].elim){
+                重み総和+= カードセット.histories[カード.id][方式.id].weight
+            }
+        }
+    }
+}
 async function OP(){
     const 初期化待ち達= document.querySelectorAll(".wait");
     for (const よ of 初期化待ち達) {
@@ -45,9 +54,6 @@ async function OP(){
                     "weight":1,
                     "elim": false
                 }
-            }
-            if(! カードセット.histories[カード.id][方式.id].elim){
-                重み総和+= カードセット.histories[カード.id][方式.id].weight
             }
         }
     }
