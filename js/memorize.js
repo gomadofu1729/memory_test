@@ -80,8 +80,8 @@ function display(){
         }
     }
     Qtext.textContent= 出題方式.Qtext;
-    Qmain.textContent= 出題カード.data[方式.Qfield];
-    Amain.textContent= 出題カード.data[方式.Afield];
+    Qmain.textContent= 出題カード.data[出題方式.Qfield];
+    Amain.textContent= 出題カード.data[出題方式.Afield];
 }
 function push(履歴, 結果){
     if(結果==-1){
