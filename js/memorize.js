@@ -87,6 +87,7 @@ function display(){
 function push(履歴, 結果){
     if(結果==-1){
         履歴.elim= true;
+        枚数--;
         return;
     }
     履歴.time+= (履歴.time < 10);
@@ -167,6 +168,7 @@ answer_button.addEventListener("click", ()=>{
         return;
     }
     Answer.classList.remove("hide");
+    answer_button.disabled= true;
 });
 
 
