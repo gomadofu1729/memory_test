@@ -12,24 +12,44 @@ const exclude= document.getElementById("exclude");
 let セットID;
 let カードセット;
 let 重み総和;
-let 最初=False;
+let 最初=true;
+let 出題カード;
+let 出題方式;
+function gen_weight(n, A, t){
+    let rate= n/t;
+    return;
+}
+function display(){
+    let 指標= Math.random()* 重み総和;
+    through: for(const カード of カードセット.cards){
+        for(const 方式 of カードセット.fields){
+            指標-= カードセット.
+        }
+    }
+}
 function push(履歴, 結果){
     if(結果==-1){
         履歴.elim= true;
         return;
     }
     履歴.time+= (履歴.time < 10);
-    履歴.weight-= (履歴.history>= 0x200);
-    履歴.weight+= 結果;
     履歴.history= (履歴.history<<1 + 結果)% (0x400);
+    履歴.latest=-1
     return;
 }
 function recal(){
     重み総和=0;
     for(const カード of カードセット.cards){
         for(const 方式 of カードセット.fields){
-            if(! カードセット.histories[カード.id][方式.id].elim){
-                重み総和+= カードセット.histories[カード.id][方式.id].weight
+            let 履歴= カードセット.histories[カード.id][方式.id];
+            if(! 履歴.elim){
+                let ビット数=0;
+                for(let i=0;i<履歴.time;i++){
+                    ビット数+= (履歴.history <<i) & 1;
+                }
+                履歴.latest++;
+                履歴.weight= gen_weight(ビット数, 履歴.time, 履歴.latest);
+                重み総和+= 履歴.weight
             }
         }
     }
@@ -53,6 +73,7 @@ async function OP(){
                 カードセット.histories[カード.id][方式.id]={
                     "time":0,
                     "history":0,
+                    "latest":None,
                     "weight":1,
                     "elim": false
                 }
@@ -62,12 +83,23 @@ async function OP(){
 
     Qtext.textContent= `このセットは${カードセット.name}です`
     Qmain.textContent= "始める？"
-    Amain.textContent= "始める！"
+    answer_button.textContent= "始める！"
     for (const よ of 初期化待ち達) {
         よ.disabled = false;
     }
 }
 OP();
+
+answer_button.addEventListener("click", ()=>{
+    if(最初){
+        answer_button.textContent="解答を表示";
+        display();
+        最初=false;
+        return;
+    }
+    Answer.classList.remove("hide");
+});
+
 
 index.addEventListener("click", ()=>{
     船頭.index();
