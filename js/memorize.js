@@ -49,9 +49,17 @@ function display(){
     let 指標= Math.random()* 重み総和;
     through: for(const カード of カードセット.cards){
         for(const 方式 of カードセット.fields){
-            指標-= カードセット.
+            指標-= カードセット.histories[カード.id][方式.id].weight;
+            if(指標<=0){
+                出題カード= カード;
+                出題方式= 方式ID;
+                break through;
+            }
         }
     }
+    Qtext.textContent= 方式.Qtext;
+    Qmain.textContent= カード.data[方式.Qfield];
+    Amain.textContent= カード.data[方式.Afield];
 }
 function push(履歴, 結果){
     if(結果==-1){
