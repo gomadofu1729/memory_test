@@ -65,7 +65,7 @@ function display(){
         指標*= 重み総和_新規 + 重み総和_既出;
     }
     through: for(const カード of カードセット.cards){
-        for(const 方式 of カードセット.fields){
+        for(const 方式 of カードセット.methods){
             let 履歴= カードセット.histories[カード.id][方式.id];
             if(履歴.latest ===null){
                 指標-= 履歴.weight*新規圧縮;
@@ -97,7 +97,7 @@ function calc_weight(){
     重み総和_既出=0;
     重み総和_新規=0;
     for(const カード of カードセット.cards){
-        for(const 方式 of カードセット.fields){
+        for(const 方式 of カードセット.methods){
             let 履歴= カードセット.histories[カード.id][方式.id];
             if(履歴.elim){
                 let ビット数=0;
@@ -132,7 +132,7 @@ async function OP(){
         if(! カードセット.histories[カード.id]){
             カードセット.histories[カード.id]={}
         }
-        for(const 方式 of カードセット.fields){
+        for(const 方式 of カードセット.methods){
             if(! カードセット.histories[カード.id][方式.id]){
                 カードセット.histories[カード.id][方式.id]={
                     "time":0,
