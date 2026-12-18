@@ -164,13 +164,33 @@ answer_button.addEventListener("click", ()=>{
         answer_button.textContent="解答を表示";
         calc_weight();
         display();
-        最初=false;
+        最初= false;
         return;
     }
     Answer.classList.remove("hide");
     answer_button.disabled= true;
 });
-
+Correct.addEventListener("click", ()=>{
+    Answer.classList.add("hide");
+    answer_button.disabled= false;
+    push(カードセット.histories[出題カード.id][出題方式.id], 1);
+    calc_weight();
+    display();
+});
+Incorrect.addEventListener("click", ()=>{
+    Answer.classList.add("hide");
+    answer_button.disabled= false;
+    push(カードセット.histories[出題カード.id][出題方式.id], 0);
+    calc_weight();
+    display();
+});
+exclude.addEventListener("click", ()=>{
+    Answer.classList.add("hide");
+    answer_button.disabled= false;
+    push(カードセット.histories[出題カード.id][出題方式.id], -1);
+    calc_weight();
+    display();
+});
 
 index.addEventListener("click", ()=>{
     船頭.index();
