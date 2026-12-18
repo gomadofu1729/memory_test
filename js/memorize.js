@@ -93,7 +93,7 @@ function push(履歴, 結果){
     履歴.latest= 0;
     return;
 }
-function recal(){
+function calc_weight(){
     重み総和_既出=0;
     重み総和_新規=0;
     for(const カード of カードセット.cards){
@@ -118,9 +118,6 @@ function recal(){
     }
 }
 
-function quest(){
-
-}
 async function OP(){
     const 初期化待ち達= document.querySelectorAll(".wait");
     for (const よ of 初期化待ち達) {
@@ -163,6 +160,7 @@ OP();
 answer_button.addEventListener("click", ()=>{
     if(最初){
         answer_button.textContent="解答を表示";
+        calc_weight();
         display();
         最初=false;
         return;
