@@ -24,6 +24,7 @@ function push(履歴, 結果){
     return;
 }
 function recal(){
+    重み総和=0;
     for(const カード of カードセット.cards){
         for(const 方式 of カードセット.fields){
             if(! カードセット.histories[カード.id][方式.id].elim){
