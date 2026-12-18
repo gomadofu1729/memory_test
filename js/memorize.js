@@ -109,7 +109,7 @@ async function OP(){
                 カードセット.histories[カード.id][方式.id]={
                     "time":0,
                     "history":0,
-                    "latest":None,
+                    "latest":null,
                     "weight":1,
                     "elim": false
                 }
