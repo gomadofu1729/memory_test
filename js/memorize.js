@@ -15,9 +15,9 @@ let 重み総和;
 let 最初=true;
 let 出題カード;
 let 出題方式;
-function gen_weight(n, A, t){
-    let rate= n/t;
-    return;
+
+function gen_weight(his, all, lat){
+    return 1; // 仮
 }
 function display(){
     let 指標= Math.random()* 重み総和;
@@ -47,7 +47,9 @@ function recal(){
                 for(let i=0;i<履歴.time;i++){
                     ビット数+= (履歴.history <<i) & 1;
                 }
-                履歴.latest++;
+                if(履歴.latest != None){
+                    履歴.latest++;
+                }
                 履歴.weight= gen_weight(ビット数, 履歴.time, 履歴.latest);
                 重み総和+= 履歴.weight
             }
