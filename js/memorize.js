@@ -13,19 +13,28 @@ let セットID;
 let カードセット;
 let 出題カード;
 let 出題方式;
-let 重み総和;
+let 重み総和_既出;
+let 重み総和_新規;
 let 枚数;
 let 最初=true;
 let P={
     "weak": 20,
     "weaker": 1.5,
     "old": 0.75,
-    "rand": 2.0
+    "rand": 2.0,
+    "newlim": 0.2
 };
 function gen_weight(履歴, 全数, 経過){
     const cool= min(3, 枚数/4);
     const prog= max(3, 枚数/3);
 
+    if(経過=== null){
+        let weight_weak= 1+ (P.weak-1)*Math.pow(0.5, P.weaker);
+        let weight_old= 1+ P.rand*Math.log(
+            1+ max(0,枚数-cool)/prog
+        );
+        return weight_weak*weight_old;
+    }
     let rate_分子=0;
     let rate_分母=0;
     for(let i=0; i<全数; i++){
@@ -40,16 +49,29 @@ function gen_weight(履歴, 全数, 経過){
     if(経過 <cool){
         return 0;
     }
-    let weight_old= 1+ P.rand* Math.log(
+    let weight_old= 1+ P.rand*Math.log(
         1+ (経過-cool)/prog
     );
     return weight_weak*weight_old;
 }
 function display(){
-    let 指標= Math.random()* 重み総和;
+    let 新規率= 重み総和_新規/(重み総和_新規 + 重み総和_既出);
+    let 新規圧縮= 1;
+    let 指標= Math.random();
+    if(新規率 >P.newlim && 新規率 <1){
+        指標*= 重み総和_既出/(1-P.newlim);
+        新規圧縮= P.newlim/新規率;
+    }else{
+        指標*= 重み総和_新規 + 重み総和_既出;
+    }
     through: for(const カード of カードセット.cards){
         for(const 方式 of カードセット.fields){
-            指標-= カードセット.histories[カード.id][方式.id].weight;
+            let 履歴= カードセット.histories[カード.id][方式.id];
+            if(履歴.latest ===null){
+                指標-= 履歴.weight*新規圧縮;
+            }else{
+                指標-= 履歴.weight;
+            }
             if(指標<=0){
                 出題カード= カード;
                 出題方式= 方式;
@@ -72,7 +94,8 @@ function push(履歴, 結果){
     return;
 }
 function recal(){
-    重み総和=0;
+    重み総和_既出=0;
+    重み総和_新規=0;
     for(const カード of カードセット.cards){
         for(const 方式 of カードセット.fields){
             let 履歴= カードセット.histories[カード.id][方式.id];
@@ -81,14 +104,22 @@ function recal(){
                 for(let i=0;i<履歴.time;i++){
                     ビット数+= (履歴.history <<i) & 1;
                 }
-                if(履歴.latest != None){
+                if(履歴.latest != null){
                     履歴.latest++;
                 }
                 履歴.weight= gen_weight(ビット数, 履歴.time, 履歴.latest);
-                重み総和+= 履歴.weight;
+                if(履歴.latest == null){
+                    重み総和_新規+= 履歴.weight;
+                }else{
+                    重み総和_既出+= 履歴.weight;
+                }
             }
         }
     }
+}
+
+function quest(){
+
 }
 async function OP(){
     const 初期化待ち達= document.querySelectorAll(".wait");
