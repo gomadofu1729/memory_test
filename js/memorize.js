@@ -52,7 +52,7 @@ function display(){
             指標-= カードセット.histories[カード.id][方式.id].weight;
             if(指標<=0){
                 出題カード= カード;
-                出題方式= 方式ID;
+                出題方式= 方式;
                 break through;
             }
         }
