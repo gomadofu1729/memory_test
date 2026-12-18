@@ -67,6 +67,7 @@ function display(){
     through: for(const カード of カードセット.cards){
         for(const 方式 of カードセット.methods){
             let 履歴= カードセット.histories[カード.id][方式.id];
+            if(履歴.elim){continue;}
             if(履歴.latest ===null){
                 指標-= 履歴.weight*新規圧縮;
             }else{
@@ -99,21 +100,21 @@ function calc_weight(){
     for(const カード of カードセット.cards){
         for(const 方式 of カードセット.methods){
             let 履歴= カードセット.histories[カード.id][方式.id];
-            if(履歴.elim){
-                let ビット数=0;
-                for(let i=0;i<履歴.time;i++){
-                    ビット数+= (履歴.history <<i) & 1;
-                }
-                if(履歴.latest != null){
-                    履歴.latest++;
-                }
-                履歴.weight= gen_weight(ビット数, 履歴.time, 履歴.latest);
-                if(履歴.latest == null){
-                    重み総和_新規+= 履歴.weight;
-                }else{
-                    重み総和_既出+= 履歴.weight;
-                }
+            if(履歴.elim){return;}
+            let ビット数=0;
+            for(let i=0;i<履歴.time;i++){
+                ビット数+= (履歴.history <<i) & 1;
             }
+            if(履歴.latest != null){
+                履歴.latest++;
+            }
+            履歴.weight= gen_weight(ビット数, 履歴.time, 履歴.latest);
+            if(履歴.latest == null){
+                重み総和_新規+= 履歴.weight;
+            }else{
+                重み総和_既出+= 履歴.weight;
+            }
+            
         }
     }
 }
@@ -142,7 +143,7 @@ async function OP(){
                     "elim": false
                 }
             }
-            if(カードセット.histories[カード.id][方式.id].elim){
+            if(! カードセット.histories[カード.id][方式.id].elim){
                 枚数++;
             }
         }
