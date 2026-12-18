@@ -18,7 +18,7 @@ let 枚数;
 let 最初=true;
 let P={
     "weak": 20,
-    "weaker": 1.5;
+    "weaker": 1.5,
     "old": 0.75,
     "rand": 2.0
 };
