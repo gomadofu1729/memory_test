@@ -99,7 +99,7 @@ function calc_weight(){
     for(const カード of カードセット.cards){
         for(const 方式 of カードセット.fields){
             let 履歴= カードセット.histories[カード.id][方式.id];
-            if(! 履歴.elim){
+            if(履歴.elim){
                 let ビット数=0;
                 for(let i=0;i<履歴.time;i++){
                     ビット数+= (履歴.history <<i) & 1;
@@ -142,7 +142,7 @@ async function OP(){
                     "elim": false
                 }
             }
-            if(! カードセット.histories[カード.id][方式.id].elim){
+            if(カードセット.histories[カード.id][方式.id].elim){
                 枚数++;
             }
         }
