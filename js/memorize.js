@@ -15,7 +15,7 @@ let 出題カード;
 let 出題方式;
 let 重み総和_既出;
 let 重み総和_新規;
-let 枚数;
+let 枚数=0;
 let 最初=true;
 let P={
     "weak": 20,
