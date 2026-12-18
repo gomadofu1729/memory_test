@@ -13,7 +13,7 @@ let セットID;
 let カードセット;
 let 重み総和;
 function push(履歴, 結果){
-    if 結果==-1{
+    if(結果==-1){
         履歴.elim= true;
         return;
     }
