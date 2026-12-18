@@ -25,13 +25,13 @@ let P={
     "newlim": 0.2
 };
 function gen_weight(履歴, 全数, 経過){
-    const cool= min(3, 枚数/4);
-    const prog= max(3, 枚数/3);
+    const cool= Math.min(3, 枚数/4);
+    const prog= Math.max(3, 枚数/3);
 
     if(経過=== null){
         let weight_weak= 1+ (P.weak-1)*Math.pow(0.5, P.weaker);
         let weight_old= 1+ P.rand*Math.log(
-            1+ max(0,枚数-cool)/prog
+            1+ Math.max(0,枚数-cool)/prog
         );
         return weight_weak*weight_old;
     }
