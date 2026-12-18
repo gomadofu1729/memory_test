@@ -192,7 +192,8 @@ exclude.addEventListener("click", ()=>{
     display();
 });
 
-index.addEventListener("click", ()=>{
+index.addEventListener("click", async ()=>{
+    await 倉庫番.store(カードセット);
     船頭.index();
 });
 game_setting.addEventListener("click", ()=>{
