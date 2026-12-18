@@ -11,13 +11,39 @@ const exclude= document.getElementById("exclude");
 
 let セットID;
 let カードセット;
-let 重み総和;
-let 最初=true;
 let 出題カード;
 let 出題方式;
+let 重み総和;
+let 枚数;
+let 最初=true;
+let P={
+    "weak": 20,
+    "weaker": 1.5;
+    "old": 0.75,
+    "rand": 2.0
+};
+function gen_weight(履歴, 全数, 経過){
+    const cool= min(3, 枚数/4);
+    const prog= max(3, 枚数/3);
 
-function gen_weight(his, all, lat){
-    return 1; // 仮
+    let rate_分子=0;
+    let rate_分母=0;
+    for(let i=0; i<全数; i++){
+        rate_分子+= Math.pow(P.old, i) * (履歴<<i & 1);
+        rate_分母+= Math.pow(P.old, i);
+    }
+    let weight_weak= 1+ (P.weak-1)*Math.pow(
+        1 - rate_分子/rate_分母,
+        P.weaker
+    );
+
+    if(経過 <cool){
+        return 0;
+    }
+    let weight_old= 1+ P.rand* Math.log(
+        1+ (経過-cool)/prog
+    );
+    return weight_weak*weight_old;
 }
 function display(){
     let 指標= Math.random()* 重み総和;
@@ -34,7 +60,7 @@ function push(履歴, 結果){
     }
     履歴.time+= (履歴.time < 10);
     履歴.history= (履歴.history<<1 + 結果)% (0x400);
-    履歴.latest=-1
+    履歴.latest= 0;
     return;
 }
 function recal(){
@@ -51,7 +77,7 @@ function recal(){
                     履歴.latest++;
                 }
                 履歴.weight= gen_weight(ビット数, 履歴.time, 履歴.latest);
-                重み総和+= 履歴.weight
+                重み総和+= 履歴.weight;
             }
         }
     }
@@ -79,6 +105,9 @@ async function OP(){
                     "weight":1,
                     "elim": false
                 }
+            }
+            if(! カードセット.histories[カード.id][方式.id].elim){
+                枚数++;
             }
         }
     }
