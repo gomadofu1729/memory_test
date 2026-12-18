@@ -12,6 +12,7 @@ const exclude= document.getElementById("exclude");
 let セットID;
 let カードセット;
 let 重み総和;
+let 最初=False;
 function push(履歴, 結果){
     if(結果==-1){
         履歴.elim= true;
@@ -68,3 +69,9 @@ async function OP(){
 }
 OP();
 
+index.addEventListener("click", ()=>{
+    船頭.index();
+});
+game_setting.addEventListener("click", ()=>{
+    船頭.setting(セットID);
+});
