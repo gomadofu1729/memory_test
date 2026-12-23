@@ -8,7 +8,13 @@ const Amain= document.getElementById("Amain");
 const Correct= document.getElementById("Correct");
 const Incorrect= document.getElementById("Incorrect");
 const exclude= document.getElementById("exclude");
-
+const parameters= document.getElementById("parameters");
+const weak= document.getElementById("weak");
+const weaker= document.getElementById("weaker");
+const old= document.getElementById("old");
+const rand= document.getElementById("rand");
+const newlim= document.getElementById("newlim");
+const param_confirm= document.getElementById("param-confirm");
 let セットID;
 let カードセット;
 let 出題カード;
@@ -198,4 +204,12 @@ index.addEventListener("click", async ()=>{
 });
 game_setting.addEventListener("click", ()=>{
     船頭.setting(セットID);
+});
+
+param_confirm.addEventListener("click", ()=>{
+    P.weak= weak.value;
+    P.weaker= weaker.value;
+    P.old= old.value;
+    P.rand= rand.value;
+    P.newlim= newlim.value
 });
