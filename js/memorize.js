@@ -171,19 +171,19 @@ async function OP(){
 OP();
 
 weak.addEventListener("input", ()=>{
-    weak_label.textContent= `W1:{weak.value}`
+    weak_label.textContent= `W1:${weak.value}`;
 });
 weaker.addEventListener("input", ()=>{
-    weaker_label.textContent= `W2:{weaker.value}`
+    weaker_label.textContent= `W2:${weaker.value}`;
 });
 old.addEventListener("input", ()=>{
-    old_label.textContent= `O:{old.value}`
+    old_label.textContent= `O:${old.value}`;
 });
 rand.addEventListener("input", ()=>{
-    rand_label.textContent= `R:{rand.value}`
+    rand_label.textContent= `R:${rand.value}`;
 });
 newlim.addEventListener("input", ()=>{
-    newlim_label.textContent= `L:{newlim.value}`
+    newlim_label.textContent= `L:${newlim.value}`;
 });
 answer_button.addEventListener("click", ()=>{
     if(最初){
