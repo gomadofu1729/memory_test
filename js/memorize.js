@@ -37,6 +37,7 @@ let P={
     "rand": 2.0,
     "newlim": 0.2
 };
+const eventI= new Event("input");
 function gen_weight(履歴, 全数, 経過){
     const cool= Math.min(3, 枚数/4);
     const prog= Math.max(3, 枚数/3);
@@ -213,19 +214,19 @@ game_setting.addEventListener("click", ()=>{
     船頭.setting(セットID);
 });
 
-weak.addEventListener("change", ()=>{
+weak.addEventListener("input", ()=>{
     weak_label.textContent= `W1:${weak.value}`;
 });
-weaker.addEventListener("change", ()=>{
+weaker.addEventListener("input", ()=>{
     weaker_label.textContent= `W2:${weaker.value}`;
 });
-old.addEventListener("change", ()=>{
+old.addEventListener("input", ()=>{
     old_label.textContent= `O:${old.value}`;
 });
-rand.addEventListener("change", ()=>{
+rand.addEventListener("input", ()=>{
     rand_label.textContent= `R:${rand.value}`;
 });
-newlim.addEventListener("change", ()=>{
+newlim.addEventListener("input", ()=>{
     newlim_label.textContent= `L:${newlim.value}`;
 });
 
@@ -238,9 +239,14 @@ param_confirm.addEventListener("click", ()=>{
 });
 param_reset.addEventListener("click", ()=>{
     weak.value= 20;
+    weak.dispatchEvent(eventI);
     weaker.value= 1.5;
+    weak.dispatchEvent(eventI);
     old.value= 0.75;
+    weak.dispatchEvent(eventI);
     rand.value= 2;
+    weak.dispatchEvent(eventI);
     newlim.value= 0.2;
+    weak.dispatchEvent(eventI);
     param_confirm.click();
 })
