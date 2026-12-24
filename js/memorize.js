@@ -1,5 +1,6 @@
 const setting= document.getElementById("index");
 const game_setting= document.getElementById("game-setting");
+const open_param= document.getElementById("open-param");
 const Qtext= document.getElementById("Qtext");
 const Qmain= document.getElementById("Qmain");
 const answer_button= document.getElementById("answer-button");
@@ -213,6 +214,9 @@ index.addEventListener("click", async ()=>{
 game_setting.addEventListener("click", ()=>{
     船頭.setting(セットID);
 });
+open_param.addEventListener("click", ()=>{
+    parameters.classList.toggle("vertical");
+})
 
 weak.addEventListener("input", ()=>{
     weak_label.textContent= `W1:${weak.value}`;
