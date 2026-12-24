@@ -14,6 +14,11 @@ const weaker= document.getElementById("weaker");
 const old= document.getElementById("old");
 const rand= document.getElementById("rand");
 const newlim= document.getElementById("newlim");
+const weak_label= document.getElementById("weak-label");
+const weaker_label= document.getElementById("weaker-label");
+const old_label= document.getElementById("old-label");
+const rand_label= document.getElementById("rand-label");
+const newlim_label= document.getElementById("newlim-label");
 const param_confirm= document.getElementById("param-confirm");
 let セットID;
 let カードセット;
@@ -165,6 +170,21 @@ async function OP(){
 }
 OP();
 
+weak.addEventListener("input", ()=>{
+    weak_label.textContent= `W1:{weak.value}`
+});
+weaker.addEventListener("input", ()=>{
+    weaker_label.textContent= `W2:{weaker.value}`
+});
+old.addEventListener("input", ()=>{
+    old_label.textContent= `O:{old.value}`
+});
+rand.addEventListener("input", ()=>{
+    rand_label.textContent= `R:{rand.value}`
+});
+newlim.addEventListener("input", ()=>{
+    newlim_label.textContent= `L:{newlim.value}`
+});
 answer_button.addEventListener("click", ()=>{
     if(最初){
         answer_button.textContent="解答を表示";
@@ -205,6 +225,7 @@ index.addEventListener("click", async ()=>{
 game_setting.addEventListener("click", ()=>{
     船頭.setting(セットID);
 });
+
 
 param_confirm.addEventListener("click", ()=>{
     P.weak= weak.value;
