@@ -241,12 +241,12 @@ param_reset.addEventListener("click", ()=>{
     weak.value= 20;
     weak.dispatchEvent(eventI);
     weaker.value= 1.5;
-    weak.dispatchEvent(eventI);
+    weaker.dispatchEvent(eventI);
     old.value= 0.75;
-    weak.dispatchEvent(eventI);
+    old.dispatchEvent(eventI);
     rand.value= 2;
-    weak.dispatchEvent(eventI);
+    rand.dispatchEvent(eventI);
     newlim.value= 0.2;
-    weak.dispatchEvent(eventI);
+    newlim.dispatchEvent(eventI);
     param_confirm.click();
 })
