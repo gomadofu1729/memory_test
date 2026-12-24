@@ -20,6 +20,7 @@ const old_label= document.getElementById("old-label");
 const rand_label= document.getElementById("rand-label");
 const newlim_label= document.getElementById("newlim-label");
 const param_confirm= document.getElementById("param-confirm");
+const param_reset= document.getElementById("param-reset");
 let セットID;
 let カードセット;
 let 出題カード;
@@ -234,3 +235,11 @@ param_confirm.addEventListener("click", ()=>{
     P.rand= rand.value;
     P.newlim= newlim.value
 });
+param_reset.addEventListener("click", ()=>{
+    weak.value= 20;
+    weaker.value= 1.5;
+    old.value= 0.75;
+    rand.value= 2;
+    newlim.value= 0.2;
+    param_confirm.click();
+})
