@@ -21,6 +21,7 @@ const rand_label= document.getElementById("rand-label");
 const newlim_label= document.getElementById("newlim-label");
 const param_confirm= document.getElementById("param-confirm");
 const param_reset= document.getElementById("param-reset");
+
 let セットID;
 let カードセット;
 let 出題カード;
@@ -212,19 +213,19 @@ game_setting.addEventListener("click", ()=>{
     船頭.setting(セットID);
 });
 
-weak.addEventListener("input", ()=>{
+weak.addEventListener("change", ()=>{
     weak_label.textContent= `W1:${weak.value}`;
 });
-weaker.addEventListener("input", ()=>{
+weaker.addEventListener("change", ()=>{
     weaker_label.textContent= `W2:${weaker.value}`;
 });
-old.addEventListener("input", ()=>{
+old.addEventListener("change", ()=>{
     old_label.textContent= `O:${old.value}`;
 });
-rand.addEventListener("input", ()=>{
+rand.addEventListener("change", ()=>{
     rand_label.textContent= `R:${rand.value}`;
 });
-newlim.addEventListener("input", ()=>{
+newlim.addEventListener("change", ()=>{
     newlim_label.textContent= `L:${newlim.value}`;
 });
 
