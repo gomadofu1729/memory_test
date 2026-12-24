@@ -170,21 +170,6 @@ async function OP(){
 }
 OP();
 
-weak.addEventListener("input", ()=>{
-    weak_label.textContent= `W1:${weak.value}`;
-});
-weaker.addEventListener("input", ()=>{
-    weaker_label.textContent= `W2:${weaker.value}`;
-});
-old.addEventListener("input", ()=>{
-    old_label.textContent= `O:${old.value}`;
-});
-rand.addEventListener("input", ()=>{
-    rand_label.textContent= `R:${rand.value}`;
-});
-newlim.addEventListener("input", ()=>{
-    newlim_label.textContent= `L:${newlim.value}`;
-});
 answer_button.addEventListener("click", ()=>{
     if(最初){
         answer_button.textContent="解答を表示";
@@ -226,6 +211,21 @@ game_setting.addEventListener("click", ()=>{
     船頭.setting(セットID);
 });
 
+weak.addEventListener("input", ()=>{
+    weak_label.textContent= `W1:${weak.value}`;
+});
+weaker.addEventListener("input", ()=>{
+    weaker_label.textContent= `W2:${weaker.value}`;
+});
+old.addEventListener("input", ()=>{
+    old_label.textContent= `O:${old.value}`;
+});
+rand.addEventListener("input", ()=>{
+    rand_label.textContent= `R:${rand.value}`;
+});
+newlim.addEventListener("input", ()=>{
+    newlim_label.textContent= `L:${newlim.value}`;
+});
 
 param_confirm.addEventListener("click", ()=>{
     P.weak= weak.value;
