@@ -1,0 +1,68 @@
+const exclude_table= document.getElementById("exclude-table");
+const body_menu= document.getElementById("body-menu");
+const exclude_delete= document.getElementById("exclude-delete");
+const exclude_undelete= document.getElementById("exclude-undelete");
+const add_menu= document.getElementById("add-menu");
+const add_card_input= document.getElementById("add-card-input");
+const add_cardlist= document.getElementById("add-cardlist");
+const add_method_input= document.getElementById("add-method-input");
+const add_methodlist= document.getElementById("add-methodlist");
+const add_display= document.getElementById("add-display");
+const add_confirm= document.getElementById("add-confirm");
+
+let カードセット;
+let セットID;
+let 仮カードセット;
+let 指定カードID;
+let 指定方式ID;
+let 指定行;
+let 削除予定= new Set();
+function construct_table(){
+    exclude_table.innerHTML= "";
+    for(const [カードID, 履歴_カード] of Object.entries(仮カードセット.histories)){
+        const カード= 仮カードセット.cards.find((か) => か.id==カードID);
+        for(const [方式ID, 履歴] of Object.entries(履歴_カード)){
+            const 方式= 仮カードセット.methods.find((ほ) => ほ.id==方式ID);
+            if(! カード.data[方式.Qfield]){continue;}
+            if(! カード.data[方式.Afield]){continue;}
+            if(! 履歴.elim){continue;}
+
+            const 行= document.createElement("tr");
+            行.dataset.cardId= カードID;
+            行.dataset.methodId= 方式ID;
+            if(削除予定.has([カードID, 方式ID])){
+                行.classList.add("for-delete");
+            }else if(! カードセット.histories[カードID][方式ID].elim){
+                行.classList.add("added");
+            }
+
+            const カードIDセル= document.createElement("td");
+            カードIDセル.textContent= カードID;
+            行.appendChild(カードIDセル);
+
+            const 出題フィールドセル= document.createElement("td");
+            const 出題フィールド= 仮カードセット.fields.find((ふ) => ふ.id === 方式.Qfield);
+            出題フィールドセル.textContent= 出題フィールド.name;
+            行.appendChild(出題フィールドセル);
+
+            const 解答フィールドセル= document.createElement("td");
+            const 解答フィールド= カードセット.fields.find((ふ) => ふ.id === 方式.Afield);
+            解答フィールドセル.textContent= 解答フィールド.name;
+            行.appendChild(解答フィールドセル);
+
+            const 問題文セル= document.createElement("td");
+            問題文セル.textContent= 方式.Qtext;
+            行.appendChild(問題文セル);
+
+            const 問題セル= document.createElement("td");
+            問題セル.textContent= カード[方式.Qfield];
+            行.appendChild(問題セル);
+
+            const 解答セル= document.createElement("td");
+            解答セル.textContent= カード[方式.Afield];
+            行.appendChild(解答セル);
+
+            exclude_table.appendChild(行);
+        }
+    }
+}
