@@ -1,3 +1,4 @@
+const set_name= document.getElementById("set-name");
 const exclude_table= document.getElementById("exclude-table");
 const body_menu= document.getElementById("body-menu");
 const exclude_delete= document.getElementById("exclude-delete");
@@ -66,3 +67,32 @@ function construct_table(){
         }
     }
 }
+async function OP(){
+    const 初期化待ち達= document.querySelectorAll(".wait");
+    for (const よ of 初期化待ち達) {
+        よ.disabled = true;
+    }
+    const params= new URLSearchParams(location.search);
+    セットID= params.get("set");
+    await 倉庫番.ready();
+    カードセット= await 倉庫番.get(セットID);
+    set_name.textContent= カードセット.name;
+    
+    for(const カード of カードセット.cards){
+        const 選択肢= document.createElement("option");
+        選択肢.value= カード.id;
+        add_cardlist.appendChild(選択肢);
+    }
+    for(const 方式 of カードセット.methods){
+        const 選択肢= document.createElement("option");
+        選択肢.value= 方式.id;
+        add_methodlist.appendChild(選択肢);
+    }
+
+    仮カードセット= structuredClone(カードセット);
+    construct_table();
+    for (const よ of 初期化待ち達) {
+        よ.disabled = false;
+    }
+}
+OP();
