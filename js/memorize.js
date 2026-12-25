@@ -81,6 +81,8 @@ function display(){
     }
     through: for(const カード of カードセット.cards){
         for(const 方式 of カードセット.methods){
+            if(! カード.data[方式.Qfield]){continue;}
+            if(! カード.data[方式.Afield]){continue;}
             let 履歴= カードセット.histories[カード.id][方式.id];
             if(履歴.elim){continue;}
             if(履歴.latest ===null){
@@ -115,8 +117,10 @@ function calc_weight(){
     重み総和_新規=0;
     for(const カード of カードセット.cards){
         for(const 方式 of カードセット.methods){
+            if(! カード.data[方式.Qfield]){continue;}
+            if(! カード.data[方式.Afield]){continue;}
             let 履歴= カードセット.histories[カード.id][方式.id];
-            if(履歴.elim){return;}
+            if(履歴.elim){continue;}
             let ビット数=0;
             for(let i=0;i<履歴.time;i++){
                 ビット数+= (履歴.history <<i) & 1;
