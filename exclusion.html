@@ -18,4 +18,29 @@
     <button id="cards-export" class="wait">カードをエクスポート</button>
     <button id="setting">設定画面に戻る</button>
 </div>
+<table>
+    <thead>
+        <tr>
+            <th>カードID</th>
+            <th>出題フィールド</th>
+            <th>解答フィールド</th>
+            <th>問題文</th>
+            <th>問題</th>
+            <th>解答</th>
+        </tr>
+    </thead>
+    <tbody id="exclude-table"></tbody>
+</table>
+<div id="body-menu" class="pop-up">
+    <button id="exclude-delete" class="when-free">除外リストから削除</button>
+    <button id="exclude-undelete" class="when-deleted">削除取り消し</button>
+</div>
+<div id="add-menu" class="pop-up">
+    <input type="text" id="add-card-input" list="add-cardlist">
+    <datalist id="add-cardlist"></datalist>
+    <input type="text" id="add-method-input" list="add-methodlist">
+    <datalist id="add-methodlist"></datalist>
+    <p id="add-display"></p>
+    <button id="add-confirm">追加</button>
+</div>
 </body>
