@@ -70,14 +70,15 @@ function construct_table_body(){
     for(const カード of 仮カードセット.cards){
         const 行= document.createElement("tr");
         行.dataset.cardId= カード.id
+        const 元カード= カードセット.cards.find((か) => か.id== カード.id);
         if(削除予定カード.has(カード.id)){
             行.classList.add("for-delete");
         }
-        const 元カード= カードセット.cards.find((か) => か.id== カード.id);
         
         const IDセル= document.createElement("td");
         IDセル.textContent= カード.id
         行.appendChild(IDセル);
+
         for(const フィールド of 仮カードセット.fields){
             const セル=document.createElement("td");
             セル.textContent= カード.data[フィールド.id]
