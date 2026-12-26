@@ -1,4 +1,7 @@
 const set_name= document.getElementById("set-name");
+const confirm= document.getElementById("confirm");
+const add= document.getElementById("add");
+const setting= document.getElementById("setting");
 const exclude_table= document.getElementById("exclude-table");
 const body_menu= document.getElementById("body-menu");
 const exclude_delete= document.getElementById("exclude-delete");
@@ -122,3 +125,15 @@ document.addEventListener("click", (event)=>{
     }
 });
 
+exclude_delete.addEventListener("click", ()=>{
+    body_menu.classList.remove("menu-free");
+    body_menu.classList.add("menu-deleted");
+    削除予定.add([指定カードID, 指定方式ID]);
+    construct_table();
+})
+method_undelete.addEventListener("click", ()=>{
+    body_menu.classList.remove("menu-deleted");
+    body_menu.classList.add("menu-free");
+    削除予定.remove([指定カードID, 指定方式ID]);
+    construct_table();
+});
