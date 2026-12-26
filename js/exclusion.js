@@ -96,3 +96,29 @@ async function OP(){
     }
 }
 OP();
+
+exclude_table.addEventListener("click", (event)=>{
+    const 対象行= event.target.closest(("tr"));
+    const 対象カード= 対象行.dataset.cardId;
+    const 対象方式= 対象行.dataset.methodId;
+    
+    if(対象行.classList.contains("for-delete")){
+        body_menu.classList.add("menu-deleted");
+    }else{
+        body_menu.classList.add("menu-free");
+    }
+    指定カードID= 対象カード;
+    指定方式ID= 対象方式;
+    body_menu.classList.add("vertical");
+    body_menu.style.left = `${event.clientX}px`;
+    body_menu.style.top = `${event.clientY}px`;
+});
+document.addEventListener("click", (event)=>{
+    if(!event.target.closest(".pop-up") && !event.target.closest("#exclude-table")){
+        if(body_menu.classList.contains("menu-editing")){
+            Qtext_restore.click();
+        }
+        body_menu.classList.remove("vertical", "menu-free", "menu-deleted");
+    }
+});
+
