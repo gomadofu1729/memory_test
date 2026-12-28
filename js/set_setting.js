@@ -29,11 +29,20 @@ async function OP(){
     セットID= params.get("set");
     await 倉庫番.ready();
     カードセット= await 倉庫番.get(セットID);
+
     set_id.textContent= `セットID: ${カードセット.id}`;
     set_name_display.textContent= `セット名: ${カードセット.name}`;
     cards_number.textContent= `${カードセット.cards.length}件`;
     methods_number.textContent= `${カードセット.methods.length}件`;
-    exclusion_number.textContent= `${Object.keys(カードセット.exclusions).length}件`;
+    
+    let count= 0;
+    for(const カード of カードセット.cards){
+        for(const 方式 of カードセット.methods){
+            count+= (カードセット.histories[カード.id][方式.id].elim)
+        }
+    }
+    exclusion_number.textContent= `${count}件`;
+    
     for (const よ of 初期化待ち達) {
         よ.disabled = false;
     }
