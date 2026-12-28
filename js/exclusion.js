@@ -137,3 +137,25 @@ method_undelete.addEventListener("click", ()=>{
     削除予定.remove([指定カードID, 指定方式ID]);
     construct_table();
 });
+
+confirm.addEventListener("click", async ()=>{
+    for(const [カードID, 履歴_カード] of Object.entries(仮カードセット.histories)){
+        for(const [方式ID, 履歴] of Object.entries(履歴_カード)){
+            if(削除予定.has([カードID, 方式ID])){
+                履歴.elim= false;
+            }
+        }
+    }
+    await 倉庫番.store(仮カードセット);
+    location.reload();
+});
+
+setting.addEventListener("click", ()=>{
+    船頭.setting(セットID);
+});
+add.addEventListener("click", ()=>{
+    add_menu.classList.add("vertical");
+    add_card_input.value="";
+    add_method_input.value="";
+    add_display.textContent="";
+});
