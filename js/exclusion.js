@@ -80,6 +80,23 @@ async function OP(){
     await 倉庫番.ready();
     カードセット= await 倉庫番.get(セットID);
     set_name.textContent= カードセット.name;
+
+    for(const カード of カードセット.cards){
+        if(! カードセット.histories[カード.id]){
+            カードセット.histories[カード.id]={}
+        }
+        for(const 方式 of カードセット.methods){
+            if(! カードセット.histories[カード.id][方式.id]){
+                カードセット.histories[カード.id][方式.id]={
+                    "time":0,
+                    "history":0,
+                    "latest":null,
+                    "weight":1,
+                    "elim": false
+                }
+            }
+        }
+    }
     
     for(const カード of カードセット.cards){
         const 選択肢= document.createElement("option");
