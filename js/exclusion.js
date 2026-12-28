@@ -148,7 +148,7 @@ exclude_delete.addEventListener("click", ()=>{
     削除予定.add([指定カードID, 指定方式ID]);
     construct_table();
 })
-method_undelete.addEventListener("click", ()=>{
+exclude_undelete.addEventListener("click", ()=>{
     body_menu.classList.remove("menu-deleted");
     body_menu.classList.add("menu-free");
     削除予定.remove([指定カードID, 指定方式ID]);
