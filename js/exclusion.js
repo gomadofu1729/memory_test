@@ -13,6 +13,7 @@ const add_method_input= document.getElementById("add-method-input");
 const add_methodlist= document.getElementById("add-methodlist");
 const add_display= document.getElementById("add-display");
 const add_confirm= document.getElementById("add-confirm");
+const add_close= document.getElementById("add-close");
 
 let カードセット;
 let セットID;
