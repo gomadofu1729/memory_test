@@ -74,9 +74,11 @@ function construct_table(){
 function make_add_display(){
     add_display.textContent= "--";
     カード= 仮カードセット.cards.find((か) => か.id== add_card_input.value);
+    console.log(カード);
     if(!カード){return;}
     
     方式= 仮カードセット.methods.find((ほ) => ほ.id== add_method_input.value);
+    console.log(方式);
     if(!方式){return;}
     if(!カード[方式.Qfield]){return;}
     if(!カード[方式.Afield]){return;}
