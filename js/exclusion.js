@@ -171,7 +171,7 @@ exclude_undelete.addEventListener("click", ()=>{
 confirm.addEventListener("click", async ()=>{
     for(const [カードID, 履歴_カード] of Object.entries(仮カードセット.histories)){
         for(const [方式ID, 履歴] of Object.entries(履歴_カード)){
-            if(削除予定.has([カードID, 方式ID])){
+            if(削除予定.has(`${カードID} / ${方式ID}`)){
                 履歴.elim= false;
             }
         }
