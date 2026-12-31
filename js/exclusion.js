@@ -60,11 +60,11 @@ function construct_table(){
             行.appendChild(問題文セル);
 
             const 問題セル= document.createElement("td");
-            問題セル.textContent= カード[方式.Qfield];
+            問題セル.textContent= カード.data[方式.Qfield];
             行.appendChild(問題セル);
 
             const 解答セル= document.createElement("td");
-            解答セル.textContent= カード[方式.Afield];
+            解答セル.textContent= カード.data[方式.Afield];
             行.appendChild(解答セル);
 
             exclude_table.appendChild(行);
@@ -164,7 +164,7 @@ exclude_delete.addEventListener("click", ()=>{
 exclude_undelete.addEventListener("click", ()=>{
     body_menu.classList.remove("menu-deleted");
     body_menu.classList.add("menu-free");
-    削除予定.remove([指定カードID, 指定方式ID]);
+    削除予定.delete([指定カードID, 指定方式ID]);
     construct_table();
 });
 
