@@ -59,6 +59,9 @@ h2, h3{
     display: none;
 }
 
+#link{
+    font-size: 10pt;
+}
 #file-port button{
     background-color: green;
     color: white;
