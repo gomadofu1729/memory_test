@@ -80,8 +80,8 @@ function make_add_display(){
     方式= 仮カードセット.methods.find((ほ) => ほ.id== add_method_input.value);
     console.log(方式);
     if(!方式){return;}
-    if(!カード[方式.Qfield]){return;}
-    if(!カード[方式.Afield]){return;}
+    if(!カード.data[方式.Qfield]){return;}
+    if(!カード.data[方式.Afield]){return;}
     
     add_display.textContent= `${カード[方式.Qfield]} => ${カード[方式.Afield]}`;
 }
