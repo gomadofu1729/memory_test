@@ -70,6 +70,18 @@ function construct_table(){
         }
     }
 }
+function make_add_display(){
+    add_display.textContent="";
+    カード= 仮カードセット.cards.find((か) => か.id== add_card_input.value);
+    if(!カード){return;}
+    
+    方式= 仮カードセット.methods.find((ほ) => ほ.id== add_method_input.value);
+    if(!方式){return;}
+    if(!カード[方式.Qfield]){return;}
+    if(!カード[方式.Afield]){return;}
+    
+    add_display.textContent=`${カード[方式.Qfield]} => ${カード[方式.Afield]}`;
+}
 async function OP(){
     const 初期化待ち達= document.querySelectorAll(".wait");
     for (const よ of 初期化待ち達) {
@@ -176,3 +188,15 @@ add.addEventListener("click", ()=>{
     add_method_input.value="";
     add_display.textContent="";
 });
+
+add_card_input.addEventListener("input", make_add_display);
+add_method_input.addEventListener("input", make_add_display);
+
+add_confirm.addEventListener("click", ()=>{
+    if(add_display.textContent==""){return;}
+
+    仮カードセット.histories[add_card_input.value][add_method_input.value].elim= true;
+});
+add_close.addEventListener("click", ()=>{
+    add_menu.classList.remove("vertical");
+})
