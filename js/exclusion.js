@@ -74,11 +74,9 @@ function construct_table(){
 function make_add_display(){
     add_display.textContent= "--";
     カード= 仮カードセット.cards.find((か) => か.id== add_card_input.value);
-    console.log(カード);
     if(!カード){return;}
     
     方式= 仮カードセット.methods.find((ほ) => ほ.id== add_method_input.value);
-    console.log(方式);
     if(!方式){return;}
     if(!カード.data[方式.Qfield]){return;}
     if(!カード.data[方式.Afield]){return;}
@@ -199,6 +197,7 @@ add_confirm.addEventListener("click", ()=>{
     if(add_display.textContent==""){return;}
 
     仮カードセット.histories[add_card_input.value][add_method_input.value].elim= true;
+    construct_table();
 });
 add_close.addEventListener("click", ()=>{
     add_menu.classList.remove("vertical");
