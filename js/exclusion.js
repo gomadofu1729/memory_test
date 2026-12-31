@@ -72,7 +72,7 @@ function construct_table(){
     }
 }
 function make_add_display(){
-    add_display.textContent="";
+    add_display.textContent= "--";
     カード= 仮カードセット.cards.find((か) => か.id== add_card_input.value);
     if(!カード){return;}
     
@@ -81,7 +81,7 @@ function make_add_display(){
     if(!カード[方式.Qfield]){return;}
     if(!カード[方式.Afield]){return;}
     
-    add_display.textContent=`${カード[方式.Qfield]} => ${カード[方式.Afield]}`;
+    add_display.textContent= `${カード[方式.Qfield]} => ${カード[方式.Afield]}`;
 }
 async function OP(){
     const 初期化待ち達= document.querySelectorAll(".wait");
