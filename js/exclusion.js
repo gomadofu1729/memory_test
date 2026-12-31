@@ -83,7 +83,7 @@ function make_add_display(){
     if(!カード.data[方式.Qfield]){return;}
     if(!カード.data[方式.Afield]){return;}
     
-    add_display.textContent= `${カード[方式.Qfield]} => ${カード[方式.Afield]}`;
+    add_display.textContent= `${カード.data[方式.Qfield]} => ${カード.data[方式.Afield]}`;
 }
 async function OP(){
     const 初期化待ち達= document.querySelectorAll(".wait");
