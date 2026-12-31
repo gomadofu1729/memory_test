@@ -35,7 +35,7 @@ function construct_table(){
             const 行= document.createElement("tr");
             行.dataset.cardId= カードID;
             行.dataset.methodId= 方式ID;
-            if(削除予定.has([カードID, 方式ID])){
+            if(削除予定.has(`${カードID} / ${方式ID}`)){
                 行.classList.add("for-delete");
             }else if(! カードセット.histories[カードID][方式ID].elim){
                 行.classList.add("added");
@@ -158,13 +158,13 @@ document.addEventListener("click", (event)=>{
 exclude_delete.addEventListener("click", ()=>{
     body_menu.classList.remove("menu-free");
     body_menu.classList.add("menu-deleted");
-    削除予定.add([指定カードID, 指定方式ID]);
+    削除予定.add(`${指定カードID} / ${指定方式ID}`);
     construct_table();
 })
 exclude_undelete.addEventListener("click", ()=>{
     body_menu.classList.remove("menu-deleted");
     body_menu.classList.add("menu-free");
-    削除予定.delete([指定カードID, 指定方式ID]);
+    削除予定.delete(`${指定カードID} / ${指定方式ID}`);
     construct_table();
 });
 
